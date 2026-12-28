@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+coverage
+pnpm-lock.yaml
+src/types/database.types.ts
+supabase/.temp
+playwright-report
+test-results
+*.md

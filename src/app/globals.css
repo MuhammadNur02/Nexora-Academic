@@ -1,0 +1,619 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ================================================================
+   Nexora Academic — Design Tokens (desain Pen.dev "Nexora", 27 Des 2026)
+   Ivory #F6F3EE · Ink #0C0D10 · Oranye #FF7A1A (aksen) · Hijau #15803D (aksi utama)
+   Nama token lama dipertahankan agar seluruh komponen ikut berganti:
+   primary = aksi hijau, brand = teks/aksen oranye, gold = oranye terang, sidebar = hitam.
+   ================================================================ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #f6f3ee;
+  --foreground: #14161b;
+  --surface: #ffffff;
+  --surface-muted: #efebe4;
+  --surface-elevated: #ffffff;
+  --muted: #efebe4;
+  --muted-foreground: #5e6470;
+  --subtle-foreground: #5b5e66;
+  --border: rgba(12, 13, 16, 0.07);
+  --border-strong: rgba(12, 13, 16, 0.14);
+  --input: rgba(12, 13, 16, 0.12);
+  /* #E8590C: oranye desain yang lolos 3:1 di atas ivory (#FF7A1A hanya 2,3:1) */
+  --ring: #e8590c;
+
+  --primary: #15803d;
+  --primary-hover: #0f6b32;
+  --primary-border: #0f6b32;
+  --primary-foreground: #ffffff;
+  /* Teks oranye: #C2540A di desain hanya 4,1:1 di atas ivory → digelapkan sedikit */
+  --brand-text: #a8470b;
+  --brand-soft: #fff1e6;
+
+  --accent-gold: #ff7a1a;
+  --accent-gold-foreground: #0c0d10;
+  --gold-text: #a8470b;
+  --gold-soft: #fff4eb;
+  --navy: #0f1b2d;
+  --navy-soft: #e6ebf3;
+
+  /* Kartu terbalik (tile IPK): hitam di terang, ivory di gelap */
+  --inverse: #0c0d10;
+  --inverse-foreground: #ffffff;
+  --inverse-muted: rgba(255, 255, 255, 0.65);
+
+  --secondary: #efebe4;
+  --secondary-foreground: #14161b;
+  --accent: rgba(12, 13, 16, 0.05); /* shadcn "accent" = hover netral */
+  --accent-foreground: #14161b;
+  --destructive: #b42318;
+  --success: #12733a;
+  --success-soft: #e4f6ea;
+  --warning: #a8470b;
+  --warning-soft: #fff1e6;
+  --info: #1f55c7;
+  --info-soft: #e6eeff;
+  --danger-soft: #fbe9e7;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--foreground);
+
+  --sidebar: #0c0d10;
+  --sidebar-top: #16181d;
+  --sidebar-foreground: #ffffff;
+  --sidebar-muted: rgba(255, 255, 255, 0.65);
+  --sidebar-primary: #ff7a1a;
+  --sidebar-primary-foreground: #0c0d10;
+  --sidebar-accent: rgba(255, 255, 255, 0.06);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-ring: #ff7a1a;
+  /* Topbar pil hitam (selalu gelap) */
+  --topbar: #0c0d10;
+
+  --glass: rgba(255, 255, 255, 0.8);
+  --glow-brand: 0 0 0 rgba(0, 0, 0, 0);
+  --spotlight: rgba(255, 122, 26, 0.1);
+
+  --chart-1: #ff7a1a;
+  --chart-2: #c2540a;
+  --chart-3: #ffc9a1;
+  --chart-4: #0c0d10;
+  --chart-5: #5e6470;
+  /* Tren IPS/IPK — oranye vs biru */
+  --chart-ips: #e8590c; /* + ipk biru: lolos validate_palette light (CVD ΔE 30,5) */
+  --chart-ipk: #2f6feb;
+  /* Warna identitas mata kuliah (urutan tetap, tidak diputar). Lolos validate_palette light; selalu didampingi nama MK. */
+  --course-1: #ff7a1a;
+  --course-2: #2f6feb;
+  --course-3: #16a34a;
+  --course-4: #7c4dff;
+  --course-5: #0ea5b7;
+  --course-6: #db2777;
+  --course-7: #a16207;
+
+  --shadow-card: 0 1px 2px rgba(12, 13, 16, 0.03), 0 8px 24px rgba(12, 13, 16, 0.05);
+  --shadow-elevated: 0 12px 40px rgba(12, 13, 16, 0.12), 0 2px 6px rgba(12, 13, 16, 0.05);
+}
+
+.dark {
+  --background: #0c0c0e;
+  --foreground: #ebe9e4;
+  --surface: #17181c;
+  --surface-muted: #1c1d21;
+  --surface-elevated: #1c1d21;
+  --muted: #1c1d21;
+  --muted-foreground: #a69d8a;
+  --subtle-foreground: #9a8f7a;
+  --border: rgba(243, 242, 239, 0.07);
+  --border-strong: rgba(243, 242, 239, 0.14);
+  --input: rgba(243, 242, 239, 0.12);
+  --ring: #ff7a1a;
+
+  --primary: #15803d;
+  --primary-hover: #0f6b32;
+  --primary-border: #0f6b32;
+  --primary-foreground: #ffffff;
+  --brand-text: #f69350;
+  --brand-soft: rgba(255, 122, 26, 0.12);
+
+  --accent-gold: #ff7a1a;
+  --accent-gold-foreground: #0c0d10;
+  --gold-text: #f69350;
+  --gold-soft: rgba(255, 122, 26, 0.12);
+  --navy: #a9c1ea;
+  --navy-soft: rgba(106, 140, 200, 0.16);
+
+  --inverse: #f3f2ef;
+  --inverse-foreground: #0c0d10;
+  --inverse-muted: rgba(12, 13, 16, 0.65);
+
+  --secondary: #1c1d21;
+  --secondary-foreground: #ebe9e4;
+  --accent: rgba(255, 255, 255, 0.06);
+  --accent-foreground: #ebe9e4;
+  --destructive: #ff6b5e;
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.12);
+  --warning: #f69350;
+  --warning-soft: rgba(255, 122, 26, 0.12);
+  --info: #8ab0ff;
+  --info-soft: rgba(138, 176, 255, 0.14);
+  --danger-soft: rgba(255, 107, 94, 0.14);
+
+  --sidebar: #121317;
+  --sidebar-top: #121317;
+  --sidebar-accent: rgba(255, 255, 255, 0.06);
+  --sidebar-primary: #ff7a1a;
+  --topbar: #17181c;
+
+  --glass: rgba(23, 24, 28, 0.78);
+  --glow-brand: 0 0 40px -8px rgba(255, 122, 26, 0.35);
+  --spotlight: rgba(255, 122, 26, 0.14);
+
+  --chart-1: #ff7a1a;
+  --chart-2: #f69350;
+  --chart-3: #7a3a12;
+  --chart-4: #ebe9e4;
+  --chart-5: #a69d8a;
+  /* divalidasi untuk surface gelap */
+  --chart-ips: #f0711a; /* + ipk biru: lolos validate_palette dark (ΔE 28) */
+  --chart-ipk: #5b8def;
+  /* Warna identitas mata kuliah (urutan tetap, tidak diputar). Lolos validate_palette dark (#17181c). */
+  --course-1: #f0711a;
+  --course-2: #5b8def;
+  --course-3: #16a34a;
+  --course-4: #9b7bff;
+  --course-5: #0ea5b7;
+  --course-6: #ec4899;
+  --course-7: #ca8a04;
+
+  --shadow-card: 0 0 0 1px rgba(243, 242, 239, 0.03), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
+  --color-gold: var(--accent-gold);
+  --color-gold-foreground: var(--accent-gold-foreground);
+  --color-gold-text: var(--gold-text);
+  --color-gold-soft: var(--gold-soft);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-primary-border: var(--primary-border);
+  --color-sidebar-top: var(--sidebar-top);
+  --color-topbar: var(--topbar);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-glass: var(--glass);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Hitam merek — tetap sama di terang & gelap (tile logo, bar navigasi) */
+  --color-course-1: var(--course-1);
+  --color-course-2: var(--course-2);
+  --color-course-3: var(--course-3);
+  --color-course-4: var(--course-4);
+  --color-course-5: var(--course-5);
+  --color-course-6: var(--course-6);
+  --color-course-7: var(--course-7);
+  --color-ink: #0c0d10;
+  --color-ink-raised: #1c1e24;
+  --color-ink-soft: #25282f;
+  --color-ember: #ee5400;
+  /* Palet mentah oranye Nexora (ilustrasi / kasus khusus) */
+  --color-gold-50: #fff4ec;
+  --color-gold-100: #ffe4cf;
+  --color-gold-200: #ffc9a1;
+  --color-gold-300: #ffb27a;
+  --color-gold-400: #ff7a1a;
+  --color-gold-600: #c2540a;
+  --color-gold-900: #5c2a06;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Geometri Design System v2 */
+  --radius-sm: calc(var(--radius) - 6px); /* 6px  */
+  --radius-md: calc(var(--radius) - 2px); /* 10px */
+  --radius-lg: var(--radius); /* 12px — tombol & input */
+  --radius-xl: calc(var(--radius) + 4px); /* 16px */
+  --radius-2xl: calc(var(--radius) + 8px); /* 20px — kartu */
+  --radius-3xl: calc(var(--radius) + 12px); /* 24px — panel / hero */
+  --radius-4xl: calc(var(--radius) + 20px); /* 32px */
+
+  --shadow-card: var(--shadow-card);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-glow: var(--glow-brand);
+
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-shine: shine 3s linear infinite;
+  /* Design System v2 — animasi dekoratif; dimatikan oleh prefers-reduced-motion / data-reduce-motion */
+  --animate-kenburns: kenburns 20s ease-in-out infinite alternate;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-scanline: scanline 1.6s ease-in-out infinite alternate;
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes scanline {
+    from {
+      top: 8%;
+    }
+    to {
+      top: 92%;
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes shine {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-[15px] text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-medium tracking-[-0.01em] text-balance;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* @utility (bukan @layer) agar mendukung varian & modifier: hover:glass, glass!, dll. */
+@utility glass {
+  border-width: 1px;
+  border-color: var(--border);
+  background-color: var(--surface-elevated);
+  --tw-backdrop-saturate: saturate(150%);
+  @supports (backdrop-filter: blur(1px)) {
+    background-color: var(--glass);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+}
+
+/*
+ * Area gulir menu sidebar (src/components/layout/sidebar-scroll-area.tsx): scrollbar bawaan
+ * disembunyikan (diganti thumb kustom), tepi memudar halus lewat --fade-top/--fade-bottom
+ * yang didaftarkan @property agar transisinya bisa dianimasikan.
+ */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.sidebar-scroll {
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--fade-top),
+    black calc(100% - var(--fade-bottom)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--fade-top),
+    black calc(100% - var(--fade-bottom)),
+    transparent 100%
+  );
+  transition:
+    --fade-top 0.35s var(--ease-out-expo),
+    --fade-bottom 0.35s var(--ease-out-expo);
+}
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility shimmer {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--foreground) 6%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/*
+ * Animasi masuk widget data (src/components/shared/in-view.tsx). Kelas `anim-*` tertahan di
+ * keadaan awal selama leluhur `[data-inview="pending"]`, lalu berjalan sekali saat terlihat.
+ * Urutan bertahap lewat `--i` (indeks) pada style elemen. Kurangi animasi → aturan global di atas.
+ */
+@keyframes grow-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes grow-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dot-on {
+  from {
+    opacity: 0.2;
+    transform: scaleY(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ping-soft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+@utility anim-grow-up {
+  animation: grow-up 1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+}
+@utility anim-grow-right {
+  animation: grow-right 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+@utility anim-rise {
+  animation: rise-in 0.6s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 80ms + var(--d, 0ms));
+}
+@utility anim-dot-on {
+  animation: dot-on 0.45s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 150ms);
+}
+@utility anim-ping {
+  animation: ping-soft 2.2s ease-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+/* Titik minggu berjalan: menyala dulu, lalu berdenyut. */
+.anim-dot-on.anim-ping {
+  animation:
+    dot-on 0.45s var(--ease-out-expo) both,
+    ping-soft 2.2s ease-out infinite;
+  animation-delay: calc(var(--i, 0) * 45ms + 150ms), var(--d, 0ms);
+}
+[data-inview="pending"] :is(.anim-grow-up, .anim-grow-right, .anim-rise, .anim-dot-on) {
+  animation-play-state: paused;
+}
+
+/*
+ * Ikon Remix statis di tautan/tombol (komponen server yang tidak memakai AnimatedRemixIcon) ikut
+ * beranimasi saat hover: ikon di belakang teks (panah "Lihat semua") bergeser, ikon di depan
+ * teks membesar sedikit. Hanya perangkat ber-hover; kurangi animasi → aturan global di bawah.
+ */
+@media (hover: hover) {
+  :is(a, button, summary) > svg.remixicon {
+    transition: transform 0.22s var(--ease-out-expo);
+  }
+  :is(a, button:not(:disabled), summary):hover > svg.remixicon:not(:last-child) {
+    transform: scale(1.12);
+  }
+  :is(a, button:not(:disabled), summary):hover > svg.remixicon:last-child:not(:first-child) {
+    transform: translateX(3px);
+  }
+  :is(a, button:not(:disabled), summary):hover > svg.remixicon:only-child {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Preferensi "Kurangi animasi" di halaman profil (stores/ui-store.ts) */
+[data-reduce-motion="true"] *,
+[data-reduce-motion="true"] *::before,
+[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/*
+ * Parallax landing (src/features/landing/parallax.tsx, hero-backdrop.tsx) — CSS scroll-driven
+ * animation, dijalankan compositor sehingga selaras dengan scroll (tidak bergetar). Tanpa
+ * dukungan `animation-timeline` atau dengan "kurangi animasi" → diam.
+ */
+@keyframes parallax-hero-bg {
+  to {
+    transform: translateY(400px) scale(1.08);
+  }
+}
+@keyframes parallax-hero-layer {
+  to {
+    transform: translateY(var(--parallax-shift, 0px));
+    opacity: var(--parallax-fade, 1);
+  }
+}
+@keyframes parallax-media {
+  from {
+    transform: translateY(calc(var(--parallax-distance, 10%) * -1));
+  }
+  to {
+    transform: translateY(var(--parallax-distance, 10%));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .parallax-hero-bg,
+    .parallax-hero-layer {
+      animation: parallax-hero-layer linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 1000px;
+    }
+    .parallax-hero-bg {
+      animation-name: parallax-hero-bg;
+    }
+    .parallax-media {
+      view-timeline-name: --parallax-media;
+    }
+    .parallax-media > * {
+      animation: parallax-media linear both;
+      animation-timeline: --parallax-media;
+      animation-range: cover;
+    }
+  }
+}
+[data-reduce-motion="true"] :is(.parallax-hero-bg, .parallax-hero-layer, .parallax-media > *) {
+  animation: none !important;
+}

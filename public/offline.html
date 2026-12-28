@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sedang offline · Nexora Academic</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+             font-family: Inter, "Segoe UI", system-ui, sans-serif; background: #f6f3ee; color: #141416; }
+      @media (prefers-color-scheme: dark) { body { background: #0c0c0e; color: #f2f0ec; } p { color: #a5a3a0 !important; } }
+      main { max-width: 380px; text-align: center; }
+      img { width: 72px; height: auto; }
+      h1 { font-family: Georgia, serif; font-size: 26px; margin: 18px 0 8px; }
+      p { margin: 0 0 22px; line-height: 1.6; color: #5f5d5a; font-size: 15px; }
+      button { font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 11px 22px;
+               background: #15803d; color: #fff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/brand/logo-nexora.png" alt="Nexora Institute of Technology" />
+      <h1>Anda sedang offline</h1>
+      <p>Periksa koneksi internet, lalu muat ulang. Data akademik tidak disimpan di perangkat demi keamanan.</p>
+      <button type="button" onclick="location.reload()">Coba lagi</button>
+    </main>
+  </body>
+</html>

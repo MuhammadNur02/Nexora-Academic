@@ -1,0 +1,15 @@
+# Jangan ikut diunggah ke Vercel (rahasia, artefak lokal, berkas kerja)
+.env*
+!.env.example
+.next
+node_modules
+coverage
+test-results
+playwright-report
+backups
+design
+supabase/.temp
+supabase/.branches
+clipchampPreferences.json
+*.tsbuildinfo
+/*.png
